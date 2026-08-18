@@ -3,8 +3,10 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Code2, Sparkles, Zap, TrendingUp } from "lucide-react";
+import { getProfileData } from "@/lib/portfolio-data";
 
 export function AboutSection() {
+  const profile = getProfileData();
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -14,27 +16,21 @@ export function AboutSection() {
   const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
   const y = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [100, 0, 0, -100]);
 
-  const stats = [
-    { icon: Code2, label: "Year of Experience", value: "1+" },
-    { icon: Sparkles, label: "Projects Built", value: "3" },
-    { icon: Zap, label: "Technologies and AI tools known", value: "10+" },
-    { icon: TrendingUp, label: "Always Learning", value: "100%" },
-  ];
+  const iconMap = { Code2, Sparkles, Zap, TrendingUp };
+  const stats = profile.stats.map(stat => ({
+    ...stat,
+    icon: iconMap[stat.icon as keyof typeof iconMap] || Code2,
+  }));
 
- const codeSnippet = `const developer = {
-  name: "Ayush",
-  role: "AI Automation Engineer",
-  experience: "1+ year",
-  specialization: "Workflow Systems & Integrations",
+  const codeSnippet = `const developer = {
+  name: "${profile.name}",
+  role: "${profile.role}",
+  experience: "${profile.experience}",
+  specialization: "${profile.specialization}",
   coreSkills: [
-    "API Orchestration",
-    "OAuth 2.0",
-    "REST APIs",
-    "React",
-    "TypeScript",
-    "Node.js"
+    ${profile.coreSkills.map(s => `"${s}"`).join(',\n    ')}
   ],
-  currentFocus: "Building Scalable Automation Platforms",
+  currentFocus: "${profile.currentFocus}",
 }`;
 
   return (
@@ -97,52 +93,33 @@ export function AboutSection() {
 
           {/* Right Side - Content */}
           <div className="order-1 md:order-2">
-  <h2 className="text-4xl md:text-5xl font-bold mb-6">
-    About <span className="bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent">Me</span>
-  </h2>
-  
-  <div className="space-y-4 text-lg text-muted-foreground">
-    <p>
-      I am an <strong className="text-foreground">AI Automation Engineer</strong> with hands-on experience building workflow systems and integration platforms. I specialize in designing connector's frontend as well as backend logic that enable seamless communication between services.
-    </p>
-    
-    <p>
-      My work involves developing <strong className="text-foreground">API-driven architectures</strong>, implementing <strong className="text-foreground">OAuth authentication flows</strong>, orchestrating multi-step workflows, and building dynamic configuration interfaces that simplify complex automation logic.
-    </p>
-    
-    <p>
-      I focus on system thinking — understanding how triggers, actions, APIs, and user interactions connect into a reliable automation pipeline. <strong className="text-foreground">I don’t just build interfaces; I build systems that make platforms work intelligently and efficiently.</strong>
-    </p>
-  </div>
-  
-  <div className="mt-8">
-    <h3 className="text-2xl font-semibold mb-4 flex items-center gap-2">
-      <Sparkles className="w-6 h-6 text-blue-500" />
-      Core Expertise
-    </h3>
-    <div className="flex flex-wrap gap-2">
-      {[
-        "Workflow Automation",
-        "API Orchestration",
-        "OAuth 2.0",
-        "REST APIs",
-        "React",
-        "TypeScript",
-        "Node.js",
-        "MongoDB",
-        "AI Integrations",
-        "System Design Fundamentals"
-      ].map((tech) => (
-        <span 
-          key={tech} 
-          className="px-4 py-2 bg-gradient-to-r from-blue-500/10 to-purple-500/10 dark:from-blue-500/20 dark:to-purple-500/20 hover:from-blue-500/20 hover:to-purple-500/20 dark:hover:from-blue-500/30 dark:hover:to-purple-500/30 rounded-full text-sm font-medium border border-blue-500/20 hover:border-blue-500/40 transition-all duration-300 hover:scale-105 cursor-default"
-        >
-          {tech}
-        </span>
-      ))}
-    </div>
-  </div>
-</div>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              About <span className="bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent">Me</span>
+            </h2>
+
+            <div className="space-y-4 text-lg text-muted-foreground">
+              {profile.aboutBio.map((bio, index) => (
+                <p key={index} dangerouslySetInnerHTML={{ __html: bio }} />
+              ))}
+            </div>
+
+            <div className="mt-8">
+              <h3 className="text-2xl font-semibold mb-4 flex items-center gap-2">
+                <Sparkles className="w-6 h-6 text-blue-500" />
+                Core Expertise
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {profile.coreExpertise.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-4 py-2 bg-gradient-to-r from-blue-500/10 to-purple-500/10 dark:from-blue-500/20 dark:to-purple-500/20 hover:from-blue-500/20 hover:to-purple-500/20 dark:hover:from-blue-500/30 dark:hover:to-purple-500/30 rounded-full text-sm font-medium border border-blue-500/20 hover:border-blue-500/40 transition-all duration-300 hover:scale-105 cursor-default"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>

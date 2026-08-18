@@ -6,8 +6,10 @@ import { CanvasContainer } from "../3d/canvas-container";
 import { GeometricParticles } from "../3d/geometric-particles";
 import { Button } from "../ui/button";
 import { ArrowDownCircle } from "lucide-react";
+import { getProfileData } from "@/lib/portfolio-data";
 
 export function HeroSection() {
+  const profile = getProfileData();
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -44,29 +46,28 @@ export function HeroSection() {
       </div>
 
       <div className="container relative mx-auto px-4 py-20 pt-32 md:pt-0">
-        <motion.div
-          style={{ opacity, scale, y }}
-          className="max-w-3xl mx-auto text-center"
-        >
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="hero-heading font-bold mb-4"
+<motion.div
+            style={{ opacity, scale, y }}
+            className="max-w-3xl mx-auto text-center"
           >
-            <span className="block">Building </span>
-            <span className="text-gradient-purple">Future-Forward</span>
-            <span className="block">Experiences</span>
-          </motion.h1>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="hero-heading font-bold mb-4"
+            >
+              <span className="block">Building </span>
+              <span className="text-gradient-purple">{profile.tagline}</span>
+            </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-xl text-muted-foreground mb-8 max-w-lg mx-auto"
-          >
-           Frontend developer who loves building immersive interfaces, exploring 3D web experiences, and using AI tools to level up my design workflow.
-          </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="text-xl text-muted-foreground mb-8 max-w-lg mx-auto"
+            >
+             {profile.bio}
+            </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}

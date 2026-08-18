@@ -12,74 +12,11 @@ import { ExternalLink, Github, Code2, Sparkles, TrendingUp } from "lucide-react"
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
 import Link from "next/link";
-
-type Project = {
-  id: number;
-  title: string;
-  description: string;
-  image: string;
-  tags: string[];
-  demoUrl: string;
-  repoUrl: string;
-  featured?: boolean;
-  metrics?: {
-    label: string;
-    value: string;
-  }[];
-  highlights?: string[];
-};
-
-const projects: Project[] = [
-  {
-    id: 1,
-    title: "Netflix Landing Page",
-    description:
-      "A pixel-perfect, responsive clone of Netflix's landing page showcasing modern frontend development skills with precise layout structure, smooth transitions, and hover effects.",
-    image: "/images/projects/netflix.jpg",
-    tags: ["HTML", "CSS", "Responsive Design"],
-    demoUrl: "#",
-    repoUrl: "https://github.com/AyushShanu/netflix-landing-page",
-    featured: true,
-    highlights: ["Pixel-perfect design", "Fully responsive", "Smooth animations"],
-  },
-  {
-    id: 2,
-    title: "OpenDriveX",
-    description:
-      "A robust cloud storage backend system enabling users to upload, manage, and access files seamlessly through Express.js and MongoDB with Cloudinary integration.",
-    image: "/images/projects/onedrive.jpg",
-    tags: ["Node.js", "Express", "MongoDB", "Cloudinary"],
-    demoUrl: "#",
-    repoUrl: "https://github.com/AyushShanu/drive-project",
-    featured: true,
-    highlights: ["RESTful API", "File management", "Cloud integration"],
-  },
-  {
-    id: 3,
-    title: "Next.js LMS",
-    description:
-      "Modern Learning Management System frontend built with Next.js and TypeScript, featuring course management, analytics dashboard, and seamless user interactions.",
-    image: "/images/projects/lms.jpg",
-    tags: ["Next.js", "TypeScript", "React", "Shadcn UI"],
-    demoUrl: "#",
-    repoUrl: "https://github.com/AyushShanu/LMs",
-    featured: true,
-    highlights: ["Dashboard analytics", "Course management", "Type-safe"],
-  },
-  {
-    id: 4,
-    title: "Interactive Portfolio",
-    description:
-      "Immersive web experience featuring parallax scrolling, 3D elements, and advanced animations using GSAP, Lenis, and Three.js for smooth storytelling.",
-    image: "/images/projects/portfolio.jpg",
-    tags: ["Three.js", "GSAP", "Lenis", "HTML Canvas"],
-    demoUrl: "#",
-    repoUrl: "https://github.com/AyushShanu/my-potfolio",
-    highlights: ["3D graphics", "Parallax effects", "Smooth scrolling"],
-  },
-];
+import { getProfileData, type Project } from "@/lib/portfolio-data";
 
 export function ProjectsSection() {
+  const profile = getProfileData();
+  const projects = profile.projects;
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,

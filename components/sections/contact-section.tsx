@@ -6,45 +6,27 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui
 import { Button } from "../ui/button";
 import { Mail, Phone, Download, Linkedin, Github, MapPin, Calendar, ExternalLink } from "lucide-react";
 import Link from "next/link";
+import { getProfileData } from "@/lib/portfolio-data";
 
-const contactMethods = [
-  {
-    icon: Mail,
-    label: "Email",
-    value: "dhuliyaayush1601@gmail.com",
-    href: "null",
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: "+91 7037911601",
-    href: "null", 
-  },
-  {
-    icon: MapPin,
-    label: "Location",
-    value: "India",
-    href: null,
-    description: "Open to freelance projects, full-time opportunities, and collaborations",
-  },
-];
+const profile = getProfileData();
 
-const socialLinks = [
-  {
-    icon: Github,
-    label: "GitHub",
-    href: "https://github.com/AyushShanu",
-    username: "@AyushShanu",
-    color: "hover:bg-gray-100 dark:hover:bg-gray-800",
-  },
-  {
-    icon: Linkedin,
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/ayush-dhuliya-17a9ba240/",
-    username: "Ayush Dhuliya",
-    color: "hover:bg-blue-50 dark:hover:bg-blue-950",
-  },
-];
+const iconMap = {
+  Mail,
+  Phone,
+  MapPin,
+  Github,
+  Linkedin,
+};
+
+const contactMethods = profile.contactMethods.map(method => ({
+  ...method,
+  icon: iconMap[method.icon as keyof typeof iconMap] || Mail,
+}));
+
+const socialLinks = profile.socialLinks.map(social => ({
+  ...social,
+  icon: iconMap[social.icon as keyof typeof iconMap] || Github,
+}));
 
 export function ContactSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -72,10 +54,10 @@ export function ContactSection() {
       <div className="container mx-auto px-4">
         <motion.div style={{ opacity, y }} className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="section-heading font-bold mb-6">
-            Let's <span className="text-gradient-blue">Connect</span>
+            Let&apos;s <span className="text-gradient-blue">Connect</span>
           </h2>
           <p className="text-lg text-muted-foreground">
-            I'm always open to discussing new opportunities, projects, or just having a chat about web development.
+            I&apos;m always open to discussing new opportunities, projects, or just having a chat about web development.
             Feel free to reach out through any of the channels below!
           </p>
         </motion.div>

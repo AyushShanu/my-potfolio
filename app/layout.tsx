@@ -6,12 +6,15 @@ import { MainLayout } from '@/components/layout/main-layout';
 import { Toaster } from '@/components/ui/toaster';
 import { LenisProvider } from '@/components/providers/lenis-provider';
 import { CustomCursor } from '@/components/ui/custom-cursor';
+import { getProfileData } from '@/lib/portfolio-data';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
+const profile = getProfileData();
+
 export const metadata: Metadata = {
-  title: 'Futuristic Developer Portfolio',
-  description: 'An interactive 3D portfolio showcasing frontend development, design, and AI integration',
+  title: profile.metadata.title,
+  description: profile.metadata.description,
 };
 
 export default function RootLayout({

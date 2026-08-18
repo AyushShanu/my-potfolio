@@ -3,117 +3,12 @@ import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Briefcase, Calendar, TrendingUp, Code2, Sparkles, CheckCircle2 } from "lucide-react";
+import { getProfileData } from "@/lib/portfolio-data";
 
-const experiences = [
-  {
-    company: "Synchormedia Technologies",
-    role: "AI Automation Engineer (Contractual)",
-    duration: "October 2025 - Present",
-    description:
-      "Building and maintaining an automation and integrations platform by developing scalable connectors and workflow configurations. Responsible for implementing dynamic UI components, handling OAuth authentication flows, integrating third-party APIs, and resolving platform-level frontend issues to ensure seamless user experience.",
-    technologies: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "TailwindCSS",
-      "Node.js",
-      "REST APIs",
-      "OAuth",
-      "Git",
-      "Shadcn UI",
-      "AI Integrations"
-    ],
-    achievements: [
-      "Developed 15+ custom OAuth connectors for third-party integrations",
-      "Improved platform performance by 40% through optimized React components",
-      "Built dynamic workflow builder with drag-and-drop functionality",
-      "Reduced integration setup time by 60% with automated configuration"
-    ],
-    type: "current"
-  },
-  {
-    company: "Synchormedia Technologies",
-    role: "Frontend Developer Intern",
-    duration: "March 2025 - September 2025",
-    description:
-      "Contributed to the development of an automation and integrations platform by building connector configuration interfaces and workflow components. Assisted in implementing OAuth authentication flows, integrating third-party APIs, and resolving frontend issues to improve platform usability and performance.",
-    technologies: [
-      "React",
-      "TypeScript",
-      "TailwindCSS",
-      "Node.js",
-      "REST APIs",
-      "OAuth 2.0",
-      "Git",
-      "AI Integrations"
-    ],
-    achievements: [
-      "Built 10+ reusable UI components using TypeScript and React",
-      "Implemented OAuth 2.0 authentication flows for 5+ connectors",
-      "Collaborated with backend team to integrate 20+ REST APIs",
-      "Fixed 50+ frontend bugs improving overall platform stability"
-    ],
-    type: "past"
-  },
-  {
-    company: "Salesine Technologies",
-    role: "Web Developer Intern",
-    duration: "September 2024 - March 2025",
-    description:
-      "Contributed to the development of a dynamic LMS platform using Next.js and TailwindCSS, enhancing user experience through responsive design and interactive features.",
-    technologies: [
-      "Next.js",
-      "TailwindCSS",
-      "React",
-      "GitHub",
-      "TypeScript",
-      "AI Tools",
-      "Prompting",
-      "Shadcn UI",
-    ],
-    achievements: [
-      "Developed responsive LMS hero section",
-      "Created interactive course cards with hover effects",
-      "Collaborated with design team to implement pixel-perfect UI"
-    ],
-    type: "past"
-  },
-];
-
-const skillCategories = [
-  {
-    category: "Frontend Frameworks",
-    skills: [
-      { name: "React", level: 90 },
-      { name: "Next.js", level: 85 },
-      { name: "TypeScript", level: 80 },
-    ]
-  },
-  {
-    category: "Styling & Animation",
-    skills: [
-      { name: "TailwindCSS", level: 90 },
-      { name: "Framer Motion", level: 75 },
-      { name: "Shadcn UI", level: 85 },
-    ]
-  },
-  {
-    category: "Backend & Database",
-    skills: [
-      { name: "Node.js", level: 70 },
-      { name: "Supabase", level: 75 },
-      { name: "MongoDB", level: 65 },
-    ]
-  },
-  {
-    category: "Tools & Workflow",
-    skills: [
-      { name: "Git & GitHub", level: 85 },
-      { name: "REST APIs", level: 80 },
-      { name: "AI Tools", level: 90 },
-    ]
-  }
-];
+const profile = getProfileData();
+const experiences = profile.experiences;
+const skillCategories = profile.skillCategories;
+const quickStats = profile.quickStats;
 
 export default function ExperienceSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -348,12 +243,7 @@ export default function ExperienceSection() {
           viewport={{ once: true }}
           className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12"
         >
-          {[
-            { label: "Years Experience", value: "1+" },
-            { label: "Repositories", value: "12" },
-            { label: "Technologies", value: "12+" },
-            { label: "Code Commits", value: "500+" },
-          ].map((stat, idx) => (
+          {quickStats.map((stat, idx) => (
             <motion.div
               key={idx}
               whileHover={{ scale: 1.05 }}

@@ -7,14 +7,10 @@ import { Button } from "../ui/button";
 import { MenuIcon, XIcon } from "lucide-react";
 import Link from "next/link";
 import { Logo } from "../ui/logo";
+import { getProfileData } from "@/lib/portfolio-data";
 
-const navItems = [
-  { name: "Home", href: "#hero" },
-  { name: "About", href: "#about" },
-  { name: "Projects", href: "#projects" },
-  { name: "Experience", href: "#experience" },
-  { name: "Contact", href: "#contact" },
-];
+const profile = getProfileData();
+const navItems = profile.navItems;
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
